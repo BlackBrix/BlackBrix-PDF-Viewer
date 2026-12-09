@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+ <name>PLG_CONTENT_BLACKBRIXPDFVIEWER</name><author>BlackBrix</author><version>1.0.0</version><creationDate>2026-12</creationDate><license>GPL-3.0-or-later</license><description>PLG_CONTENT_BLACKBRIXPDFVIEWER_DESC</description>
+ <namespace path="src">BlackBrix\Plugin\Content\Blackbrixpdfviewer</namespace>
+ <files><folder plugin="blackbrixpdfviewer">services</folder><folder>src</folder><folder>language</folder><filename>README.md</filename><filename>LICENSE</filename><filename>DISCLAIMER.md</filename><filename>SECURITY.md</filename><filename>BUILD.md</filename><filename>CHANGELOG.md</filename><filename>THIRD_PARTY_LICENSES.md</filename></files>
+ <languages><language tag="de-DE">language/de-DE/plg_content_blackbrixpdfviewer.ini</language><language tag="de-DE">language/de-DE/plg_content_blackbrixpdfviewer.sys.ini</language><language tag="en-GB">language/en-GB/plg_content_blackbrixpdfviewer.ini</language><language tag="en-GB">language/en-GB/plg_content_blackbrixpdfviewer.sys.ini</language></languages>
+ <config><fields name="params" addfieldprefix="BlackBrix\Plugin\Content\Blackbrixpdfviewer\Field"><fieldset name="basic">
+ <field name="directory" type="text" default="media/pdfjs/" label="PLG_BBP_DIRECTORY" description="PLG_BBP_DIRECTORY_DESC" required="true" filter="string"/>
+ <field name="viewercheck" type="viewercheck" label="PLG_BBP_CHECK" description="PLG_BBP_CHECK_DESC" />
+ <field name="lazy" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_BBP_LAZY" description="PLG_BBP_LAZY_DESC"><option value="0">JNO</option><option value="1">JYES</option></field>
+ <field name="debug" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_BBP_DEBUG" description="PLG_BBP_DEBUG_DESC"><option value="0">JNO</option><option value="1">JYES</option></field>
+ <field name="newtab" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_BBP_NEWTAB" description="PLG_BBP_NEWTAB_DESC"><option value="0">JNO</option><option value="1">JYES</option></field>
+ </fieldset></fields></config>
+</extension>

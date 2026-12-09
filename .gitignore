@@ -1,0 +1,22 @@
+# Build output and local tooling
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Local packages, backups and private configuration
+*.zip
+*.sha256
+*.sql
+*.bak
+*.log
+.env
+.env.*
+configuration.php
+*.pem
+*.key
+# Separately installed PDF.js distribution
+/media/pdfjs/
