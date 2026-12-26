@@ -20,8 +20,7 @@ FILES = (
     "language/de-DE/plg_content_blackbrixpdfviewer.sys.ini",
     "language/en-GB/plg_content_blackbrixpdfviewer.ini",
     "language/en-GB/plg_content_blackbrixpdfviewer.sys.ini",
-    "README.md", "LICENSE", "DISCLAIMER.md", "SECURITY.md",
-    "BUILD.md", "CHANGELOG.md", "THIRD_PARTY_LICENSES.md",
+    "LICENSE",
 )
 
 

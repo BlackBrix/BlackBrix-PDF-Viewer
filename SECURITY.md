@@ -2,11 +2,11 @@
 
 ## Supported Versions
 
-The current stable release is 1.0.0. Development releases are superseded. No maintenance or security update schedule is promised.
+This policy covers version 1.0.1. Development releases are superseded. No maintenance or security update schedule is promised.
 
 ## Security Measures
 
-- Uses Joomla's site content preparation event and standard plugin configuration.
+- Limits processing to article text in the supported frontend views.
 - Rejects absolute input URLs, leading slashes, unexpected path delimiters, encoded slash and backslash characters, encoded dot segments and traversal above the URL webroot.
 - Restricts the configured viewer directory to simple relative path segments, and requires the input document path to end in `.pdf` (case-insensitive).
 - Re-encodes filename segments and escapes generated `href` and `src` attributes.

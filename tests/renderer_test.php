@@ -45,4 +45,40 @@ check($render('<pre>{pdf-viewer images/example.pdf}</pre>') === '<pre>{pdf-viewe
 check($render('<p>{pdf-viewer https://example.com/a.pdf}</p>') === '<p>{pdf-viewer https://example.com/a.pdf}</p>', 'Invalid tag unchanged');
 check(substr_count($render('{pdf-viewer images/a.pdf}{pdf-viewer-q images/b.pdf}'), '<iframe ') === 2, 'Multiple embeds');
 check($render($link) === $link && $render($portrait) === $portrait, 'Output idempotence');
+
+$examples = [
+    '{pdf-viewer images/example.pdf}',
+    '{pdf-viewer-q ../files/example.pdf}',
+    '{pdf-link images/example.pdf}<em>Read</em>{/pdf-link}',
+];
+foreach (range(1, 6) as $level) {
+    foreach ($examples as $index => $tag) {
+        $heading = "<H$level class=\"title\" data-test='2 > 1'>\n"
+            . "<span><a href=\"#top\">Top</a><code>note</code></span>"
+            . "<!-- </h$level> --><strong>$tag</strong>\n</h$level>";
+        $outside = "<p>$tag</p>";
+        $expected = $render($outside);
+        check($expected !== $outside
+            && $render($outside . $heading . $outside) === $expected . $heading . $expected,
+            "H$level protects tag $index only inside the heading");
+    }
+}
+foreach (['pre', 'code', 'script', 'style', 'textarea', 'a'] as $element) {
+    $html = "<$element>" . implode('', $examples) . "</$element>";
+    check($render($html . $examples[0]) === $html . $portrait, "Protected $element");
+}
+foreach ([
+    '<!-- <h2>{pdf-viewer images/example.pdf}</h2> -->',
+    '<h3><span title="</h3>">Title</span>{pdf-viewer images/example.pdf}</h3>',
+    '<pre><code>example</code>{pdf-viewer images/example.pdf}</pre>',
+    '<h4><script>const text = "</h4>";</script>{pdf-viewer images/example.pdf}</h4>',
+    '<a href="#"><h2>Heading</h2>{pdf-viewer images/example.pdf}</a>',
+    '<h1>First</h1><h6>{pdf-viewer images/example.pdf}</h6>',
+    '{pdf-link images/example.pdf}Text<h3>Heading</h3>Text{/pdf-link}',
+    '<span title="2 > 1 {pdf-viewer images/example.pdf}">Text</span>',
+] as $protected) {
+    check($render($protected . $examples[0]) === $protected . $portrait, "Preserve $protected");
+}
+$unclosed = '<h5>Title ' . implode('', $examples);
+check($render($unclosed) === $unclosed, 'Unclosed heading preserves the remaining input');
 echo "PASS: $count renderer checks\n";

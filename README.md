@@ -1,6 +1,6 @@
 # BlackBrix PDF Viewer
 
-Version **1.0.0** · Joomla content plugin · GPL-3.0-or-later
+Version **1.0.1** · Joomla content plugin · GPL-3.0-or-later
 
 ## Overview
 
@@ -26,15 +26,15 @@ BlackBrix PDF Viewer embeds a separately hosted Mozilla PDF.js viewer in Joomla 
 
 ## Tested Environments
 
-The development baseline (0.1.0-alpha1 and 0.1.0-alpha1.1) was tested by the maintainer in Joomla 5.4.x and 6.2.x, including Joomla 6 with Backward Compatibility 6 disabled. All reported frontend, backend, compatibility and update checks passed. Exact web-server PHP and PDF.js versions were not recorded for these checks.
+Version 1.0.1 was tested locally on Joomla 5.4.12 and Joomla 6.2.2 with PHP 8.5.14 and MariaDB 11.8.9. Backward Compatibility 6 was disabled on Joomla 6. Tests covered a fresh installation, an update from 1.0.0 with custom settings, and frontend HTML from both installations with SEF enabled and disabled. Standalone PHP tests cover the renderer and simulated content events.
 
-Version 1.0.0 retains the tested rendering and event handling, changes the default viewer directory for new installations, and updates packaging and documentation. PHP 8.4.24 CLI is used for local syntax and renderer checks. PHP 8.5 runtime and an actual Joomla update to 1.0.0 have not been independently verified in the release build environment.
+These checks did not cover PHP 8.4, third-party templates or PDF.js in a browser. Verify the separately hosted viewer on your own site.
 
 ## Installation
 
 1. Download a complete generic viewer distribution from the [official PDF.js releases](https://github.com/mozilla/pdf.js/releases). Do not use a source archive as a ready-to-use viewer. Extract the complete distribution, not just `viewer.html`, into a directory within your Joomla installation, for example `media/pdfjs/`.
 2. Verify that `media/pdfjs/web/viewer.html` can be reached through your website and can open a same-origin PDF. Retain the accompanying assets, subdirectories and upstream licence notices.
-3. Install `plg_content_blackbrixpdfviewer-1.0.0.zip` using Joomla's extension installer.
+3. Install `plg_content_blackbrixpdfviewer-1.0.1.zip` using Joomla's extension installer.
 4. Open **System → Plugins → BlackBrix PDF Viewer**. Set the PDF.js directory to your actual viewer location relative to the Joomla root, save, and verify that the viewer file check reports success.
 5. Supply appropriate iframe wrapper styles in your template (see below). Enable the plugin, then clear the Joomla cache and test the tags in a frontend article.
 
@@ -111,7 +111,7 @@ Invalid or unsupported tags remain unchanged. The plugin does not check the exis
 
 Put each embedded viewer tag on its own line/paragraph in the editor. A paragraph containing only an embedding tag is removed from the output; if the paragraph has attributes, it is converted to a `div` with those attributes preserved. The surrounding paragraph of a full-page link remains intact.
 
-Do not put an embedded viewer in a paragraph containing other text or inline elements: the current implementation can otherwise produce invalid HTML (a `div` within a `p`). Tags in existing anchors, code examples and certain protected elements are not processed. The plugin uses pattern-based replacements, not a general HTML parser.
+Do not put an embedded viewer in a paragraph containing other text or inline elements: the current implementation can otherwise produce invalid HTML (a `div` within a `p`). Headings (`h1` through `h6`), existing links, `pre`, `code`, `script`, `style`, `textarea` and HTML comments are left unchanged. This includes nested formatting inside a heading. Use well-formed HTML. An unclosed protected element can prevent further replacements in the article.
 
 ### Styling embedded viewers
 
@@ -136,9 +136,13 @@ For example, the following optional CSS gives both orientations a responsive fra
 
 ### Processing scope
 
-The plugin handles `onContentPrepare` in the Joomla site application when the item exposes a text property. Article and compatible category/blog output are supported; other components and modules must invoke the content preparation event to use the tags. Administrator output is not processed.
+The plugin handles only `onContentPrepare` in the frontend. It processes the text of articles in the matching Joomla core single article, category blog, featured and archive views. Each view controls how much text it displays. For example, an archive layout may truncate the introduction.
+
+Article titles, category descriptions, module content, other components and administrator output are outside this scope. Tags there remain visible as text. The plugin checks the routed view and the article fields supplied by Joomla. For a single article it checks the requested ID and the presence of the core view's `readmore_link` field. An actual read-more break is optional. Custom views that omit these fields may leave tags untouched.
 
 ## Updating
+
+When upgrading from 1.0.0, move any intentional PDF tags in headings or modules into the article body. No database migration is required.
 
 Back up the site and database first. Install the new package over the existing plugin using Joomla's extension installer; do not uninstall first. Existing saved settings are expected to be retained. Verify the saved PDF.js directory after updating, especially when updating a development version, because the default for new installations is `media/pdfjs/`. Clear caches and verify all three tag types. PDF.js is updated separately; keep its version and assets consistent.
 
